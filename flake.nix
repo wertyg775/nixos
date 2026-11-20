@@ -17,6 +17,7 @@
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [
+        ./hosts/t450/default.nix
         ./configuration.nix
 
         home-manager.nixosModules.home-manager
