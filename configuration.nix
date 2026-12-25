@@ -31,7 +31,7 @@
   users.users."danish" = {
     isNormalUser = true;
     description = "danish";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [ "networkmanager" "wheel" "docker" ];
     packages = with pkgs; [];
   };
 
@@ -80,6 +80,9 @@
 
   programs.ssh.startAgent = true;
 
+  # Enable docker
+  virtualisation.docker.enable = true;
+  
   services.tailscale = {
   	enable = true;
   };	  
@@ -129,6 +132,9 @@
    dunst hyprlock hyprlauncher hypridle
    grim slurp wl-clipboard yazi nautilus fastfetch btop
    networkmanagerapplet
+
+   # Screen record
+   wf-recorder
 
    # random
    imagemagick
