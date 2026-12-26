@@ -13,9 +13,14 @@
 
     # Deliberately NOT following nixpkgs: needed for the binary cache to hit.
     vicinae.url = "github:vicinaehq/vicinae";
+
+    stylix = {
+      url = "github:nix-community/stylix/release-26.05";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, home-manager, vicinae, ... }@inputs:
+  outputs = { self, nixpkgs, home-manager, vicinae, stylix, ... }@inputs:
     let
       mkHost = hostPath: nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
@@ -23,6 +28,7 @@
         modules = [
           (hostPath + "/default.nix")
           ./configuration.nix
+          stylix.nixosModules.stylix
 
           home-manager.nixosModules.home-manager
           {

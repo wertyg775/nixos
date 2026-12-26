@@ -100,6 +100,7 @@
   	"vicinae.cachix.org-1:1kDrfienkGHPYbkpNj1mWTr7Fm1+zcenzgTizIcI3oc="
   	];
   };
+  
   programs.hyprland.enable = true;
     
   # login manager
@@ -135,6 +136,68 @@
     nerd-fonts.jetbrains-mono
     font-awesome
   ];
+
+  # Stylix: system-wide Ember theme (warm graphite + coral spark)
+  stylix = {
+    enable = true;
+    overlays.enable = false;
+    image = ./wallpapers/bg1.png;
+    polarity = "dark";
+
+    # Official Ember palette (https://github.com/ember-theme/ember)
+    base16Scheme = {
+      scheme = "Ember";
+      author = "ember-theme";
+      base00 = "1c1b19"; # warm graphite background
+      base01 = "242320"; # ember-soft elevated surface
+      base02 = "3a3833"; # selection / borders
+      base03 = "56544e"; # comments / muted
+      base04 = "988090"; # dark foreground / subtle UI
+      base05 = "d8d0c0"; # warm cream foreground
+      base06 = "e6dac4"; # light cream foreground
+      base07 = "ece4d4"; # brightest foreground
+      base08 = "b07878"; # dusty rose (errors / red)
+      base09 = "c09058"; # orange (constants)
+      base0A = "c8b468"; # gold (functions / types)
+      base0B = "8a9868"; # olive (strings)
+      base0C = "80a090"; # sage (methods / cyan)
+      base0D = "e08060"; # coral spark (hero accent)
+      base0E = "988090"; # mauve (faint violet)
+      base0F = "7890a0"; # steel (muted blue)
+    };
+
+    cursor = {
+      package = pkgs.catppuccin-cursors.mochaDark;
+      name = "catppuccin-mocha-dark-cursors";
+      size = 24;
+    };
+
+    fonts = {
+      monospace = {
+        package = pkgs.nerd-fonts.jetbrains-mono;
+        name = "JetBrainsMono Nerd Font";
+      };
+      sansSerif = {
+        package = pkgs.nerd-fonts.jetbrains-mono;
+        name = "JetBrainsMono Nerd Font";
+      };
+      serif = {
+        package = pkgs.nerd-fonts.jetbrains-mono;
+        name = "JetBrainsMono Nerd Font";
+      };
+      sizes = {
+        applications = 10;
+        terminal = 10;
+        popups = 10;
+      };
+    };
+
+    opacity = {
+      applications = 0.88;
+      terminal = 0.80;
+      popups = 0.90;
+    };
+  };
     
   environment.systemPackages = with pkgs; [
     micro
