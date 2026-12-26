@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 {
   home.username = "danish";
   home.homeDirectory = "/home/danish";
@@ -42,6 +42,50 @@
   	};
   };
 
+  home.packages =
+    (with pkgs; [
+      # Hyprland setup
+      kitty
+      rofi
+      waybar
+      awww
+      dunst
+      hyprlock
+      hyprlauncher
+      hypridle
+      grim
+      slurp
+      wl-clipboard
+      yazi
+      nautilus
+      kdePackages.dolphin
+      kdePackages.konsole
+      fastfetch
+      btop
+      networkmanagerapplet
+
+      # Screen record
+      wf-recorder
+
+      # Random
+      imagemagick
+
+      # Dev setup
+      fd
+      ripgrep
+      unzip
+      _7zz
+      fzf
+      jq
+      tree
+      gcc
+      gh
+    ])
+    ++ (with inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}; [
+      antigravity-cli
+      pi
+    ]);
+
   xdg.desktopEntries.yazi = {
   	  name = "Yazi";
   	  exec = "kitty --class yazi -e yazi %f";
@@ -52,7 +96,7 @@
   xdg.mimeApps = {
   	  enable = true;
   	  defaultApplications = {
-  	  	"inode/directory" = "yazi.desktop";
+  	  	"inode/directory" = "org.kde.dolphin.desktop";
   	};
   };
 }

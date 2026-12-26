@@ -2,7 +2,7 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 {
   # Configure network proxy if necessary
@@ -15,23 +15,11 @@
   # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
 
-  i18n.extraLocaleSettings = {
-    LC_ADDRESS = "ms_MY.UTF-8";
-    LC_IDENTIFICATION = "ms_MY.UTF-8";
-    LC_MEASUREMENT = "ms_MY.UTF-8";
-    LC_MONETARY = "ms_MY.UTF-8";
-    LC_NAME = "ms_MY.UTF-8";
-    LC_NUMERIC = "ms_MY.UTF-8";
-    LC_PAPER = "ms_MY.UTF-8";
-    LC_TELEPHONE = "ms_MY.UTF-8";
-    LC_TIME = "ms_MY.UTF-8";
-  };
-
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users."danish" = {
     isNormalUser = true;
     description = "danish";
-    extraGroups = [ "networkmanager" "wheel" "docker" ];
+    extraGroups = [ "networkmanager" "wheel" "docker" "libvirtd" ];
     packages = with pkgs; [];
   };
 
@@ -82,6 +70,18 @@
 
   # Enable docker
   virtualisation.docker.enable = true;
+
+  # Enable QEMU/KVM + libvirt + virt-manager
+  virtualisation.libvirtd = {
+    enable = true;
+    qemu = {
+      package = pkgs.qemu_kvm;
+      swtpm.enable = true;
+    };
+  };
+  # Avoid pulling in insecure cloud-hypervisor-53.1 (only used by unused virtchd)
+  systemd.services.virtchd.path = lib.mkForce [ ];
+  programs.virt-manager.enable = true;
   
   services.tailscale = {
   	enable = true;
@@ -110,6 +110,16 @@
       user = "greeter";
     };
   };
+
+  systemd.services.greetd.serviceConfig = {
+    Type = "idle";
+    StandardInput = "tty";
+    StandardOutput = "tty";
+    StandardError = "journal";
+    TTYReset = true;
+    TTYVHangup = true;
+    TTYVTDisallocate = true;
+  };
   
   # audio portals
   security.rtkit.enable = true;
@@ -127,26 +137,9 @@
   ];
     
   environment.systemPackages = with pkgs; [
-   # Hyprland setup
-   kitty waybar awww
-   dunst hyprlock hyprlauncher hypridle
-   grim slurp wl-clipboard yazi nautilus fastfetch btop
-   networkmanagerapplet
-
-   # Screen record
-   wf-recorder
-
-   # random
-   imagemagick
-   
-   # dev setup
-   micro 
-   wget curl fd ripgrep unzip fzf jq tree
-   gcc
-   gh
-
-   # coding harness
-   pi-coding-agent
+    micro
+    wget
+    curl
   ];
 
 }
