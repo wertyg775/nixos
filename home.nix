@@ -44,6 +44,19 @@ in
     profiles.default = {
       extensions = with pkgs.vscode-extensions; [
         catppuccin.catppuccin-vsc-icons
+        (pkgs.vscode-utils.buildVscodeMarketplaceExtension {
+          mktplcRef = {
+            publisher = "jeanp413";
+            name = "open-remote-ssh";
+            version = "0.6.2";
+          };
+          vsix = pkgs.fetchurl {
+            url = "https://open-vsx.org/api/jeanp413/open-remote-ssh/0.6.2/file/jeanp413.open-remote-ssh-0.6.2.vsix";
+            name = "jeanp413.open-remote-ssh-0.6.2.zip";
+            hash = "sha256-DvlV63bVU2Y74W4noYFPpOyl+XYMvHyVh05IXH8zYkg=";
+          };
+          nativeBuildInputs = [ pkgs.unzip ];
+        })
       ];
       userSettings = {
         "workbench.iconTheme" = "catppuccin-macchiato";
@@ -390,6 +403,7 @@ in
       fastfetch
       btop
       networkmanagerapplet
+      nwg-displays
 
       # Screen record
       wf-recorder
