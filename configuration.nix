@@ -205,4 +205,11 @@
     curl
   ];
 
+  # Allow dynamically linked binaries (e.g. uv-managed Python & PyPI wheels)
+  programs.nix-ld.enable = true;
+  programs.nix-ld.libraries = with pkgs; [
+    stdenv.cc.cc.lib
+    zlib
+  ];
+
 }
