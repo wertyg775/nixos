@@ -9,23 +9,16 @@
       awww
       dunst
       hyprlock
-      hyprlauncher
-      hypridle
       brightnessctl
       grim
       slurp
       satty
       wl-clipboard
       yazi
-      nautilus
       kdePackages.dolphin
       kdePackages.konsole
       kdePackages.qt6ct
       kdePackages.qtstyleplugin-kvantum
-      (catppuccin-kvantum.override {
-        accent = "blue";
-        variant = "macchiato";
-      })
       papirus-icon-theme
       fastfetch
       btop
