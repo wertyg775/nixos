@@ -11,6 +11,8 @@
     };
   };
 
+  programs.vesktop.enable = true;
+
   programs.sioyek = {
     enable = true;
     config = {
