@@ -1,6 +1,7 @@
 { ... }:
 {
   imports = [
+    ./home/dotfiles.nix
     ./home/packages.nix
     ./home/programs.nix
     ./home/vscodium.nix
