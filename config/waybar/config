@@ -184,17 +184,17 @@
     },
 
     "custom/recording": {
-        "exec": "bash /home/danish/.config/waybar/recording-status.sh",
+        "exec": "bash $HOME/.config/waybar/recording-status.sh",
         "return-type": "json",
         "interval": 1,
         "signal": 8,
-        "on-click": "/home/danish/.config/hypr/screen-record.sh stop",
+        "on-click": "$HOME/.config/hypr/screen-record.sh stop",
         "tooltip": true
     },
 
     "custom/power": {
         "format": "",
         "tooltip": false,
-        "on-click": "/home/danish/.config/waybar/power-menu.sh"
+        "on-click": "$HOME/.config/waybar/power-menu.sh"
     }
 }
