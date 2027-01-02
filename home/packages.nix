@@ -5,9 +5,7 @@
       # Hyprland setup
       kitty
       rofi
-      waybar
       awww
-      dunst
       hyprlock
       brightnessctl
       grim
@@ -22,7 +20,6 @@
       papirus-icon-theme
       fastfetch
       btop
-      networkmanagerapplet
       nwg-displays
 
       # Screen record

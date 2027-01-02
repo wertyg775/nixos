@@ -56,7 +56,7 @@ local menu        = "pkill rofi || rofi -show drun"
 -- Or execute your favorite apps at launch like this:
 --
 hl.on("hyprland.start", function ()
-  hl.exec_cmd("waybar")
+  hl.exec_cmd("hyprpanel")
 
   -- Let systemd user units see the Wayland session.
   hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE")
@@ -66,9 +66,7 @@ hl.on("hyprland.start", function ()
   hl.exec_cmd("sh -c 'until awww query >/dev/null 2>&1; do sleep 0.1; done; awww img \"$HOME/Pictures/bg1.png\"'")
 
   -- Uncomment the ones you want:
-  -- hl.exec_cmd("dunst")                    -- notifications
   -- hl.exec_cmd("hypridle")                 -- idle/lock daemon
-  hl.exec_cmd("nm-applet --indicator")    -- network tray icon
 end)
 
 

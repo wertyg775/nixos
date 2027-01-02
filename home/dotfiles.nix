@@ -17,9 +17,5 @@
       source = ../config/rofi;
       recursive = true;
     };
-    "waybar" = {
-      source = ../config/waybar;
-      recursive = true;
-    };
   };
 }

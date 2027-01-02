@@ -17,26 +17,16 @@ mkdir -p "$VIDEO_DIR" "$STATE_DIR"
 
 notify() {
     local urgency="$1" timeout="$2" summary="$3" body="$4"
-    if pgrep -x dunst >/dev/null 2>&1 || pgrep -x mako >/dev/null 2>&1 || pgrep -x swaync >/dev/null 2>&1; then
-        if command -v dunstify >/dev/null 2>&1; then
-            dunstify -a "Screen Recorder" -u "$urgency" -t "$timeout" -r "$NOTIFY_ID" \
-                "$summary" "$body" >/dev/null 2>&1 || true
-            return
-        elif command -v notify-send >/dev/null 2>&1; then
-            notify-send -a "Screen Recorder" -u "$urgency" -t "$timeout" \
-                "$summary" "$body" >/dev/null 2>&1 || true
-            return
-        fi
+    if command -v notify-send >/dev/null 2>&1; then
+        notify-send -a "Screen Recorder" -u "$urgency" -t "$timeout" \
+            "$summary" "$body" >/dev/null 2>&1 || true
+        return
     fi
     if command -v hyprctl >/dev/null 2>&1; then
         local color="rgb(e08060)"
         [ "$urgency" = "critical" ] && color="rgb(b07878)"
         hyprctl notify 5 "$timeout" "$color" "$summary: $body" >/dev/null 2>&1 || true
     fi
-}
-
-update_waybar() {
-    pkill -SIGRTMIN+8 -x waybar >/dev/null 2>&1 || true
 }
 
 is_recording() {
@@ -48,7 +38,6 @@ stop_recording() {
     pid="$(pgrep -x wf-recorder | head -n1 || true)"
     if [ -z "$pid" ]; then
         rm -f "$START_FILE" "$STATE_DIR/wf-recorder.pid"
-        update_waybar
         return 0
     fi
 
@@ -62,7 +51,6 @@ stop_recording() {
     done
 
     rm -f "$START_FILE" "$STATE_DIR/wf-recorder.pid"
-    update_waybar
 
     if [ -n "$out" ] && [ -f "$out" ]; then
         # Copy file URI so Ctrl+V attaches the video in Discord, browsers, etc.
@@ -103,11 +91,8 @@ start_recording() {
         rm -f "$STATE_DIR/wf-recorder.pid" "$START_FILE"
         notify critical 5000 "Screen recording failed" \
             "$(tail -n 3 "$LOG_FILE" | tr '\n' ' ')"
-        update_waybar
         exit 1
     fi
-
-    update_waybar
 }
 
 # Prevent double-starting while starting/stopping.

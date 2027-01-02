@@ -65,35 +65,6 @@ in
     }
   '';
 
-  xdg.configFile."waybar/macchiato.css".text = ''
-    @define-color rosewater #${c.base06};
-    @define-color flamingo #${c.base0F};
-    @define-color pink #${c.base0E};
-    @define-color mauve #${c.base0E};
-    @define-color red #${c.base08};
-    @define-color maroon #${c.base08};
-    @define-color peach #${c.base09};
-    @define-color yellow #${c.base0A};
-    @define-color green #${c.base0B};
-    @define-color teal #${c.base0C};
-    @define-color sky #${c.base0C};
-    @define-color sapphire #${c.base0D};
-    @define-color blue #${c.base0D};
-    @define-color lavender #${c.base0D};
-    @define-color text #${c.base05};
-    @define-color subtext1 #${c.base04};
-    @define-color subtext0 #${c.base04};
-    @define-color overlay2 #${c.base03};
-    @define-color overlay1 #${c.base03};
-    @define-color overlay0 #${c.base03};
-    @define-color surface2 #${c.base02};
-    @define-color surface1 #${c.base02};
-    @define-color surface0 #${c.base01};
-    @define-color base #${c.base00};
-    @define-color mantle #${c.base00};
-    @define-color crust #${c.base00};
-  '';
-
   xdg.configFile."hypr/catppuccin-macchiato.lua".text = ''
     return {
         crust     = "rgba(${c.base00}ff)",

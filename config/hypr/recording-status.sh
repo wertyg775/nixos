@@ -10,7 +10,7 @@ if pgrep -x wf-recorder >/dev/null 2>&1; then
     else
         timer="REC"
     fi
-    printf '{"text":"󰑊 %s","tooltip":"Recording — click or press Ctrl+Print to stop","class":"recording"}\n' "$timer"
+    printf '{"text":"%s","tooltip":"Recording — click or press Ctrl+Print to stop"}\n' "$timer"
 else
-    printf '{"text":"","class":"idle"}\n'
+    printf '\n'
 fi
