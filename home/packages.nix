@@ -41,7 +41,6 @@
       tree
       gcc
       gh
-      stow
       python3
       nil
       inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.uv
